@@ -10,16 +10,29 @@ typedef struct
 
 typedef struct
 {
-    Point3D *points;
+    Point3D position;
+    Point3D normal;
+} Vertex;
+
+typedef struct
+{
+    Vertex *vertices;
     int size;
     float A;
     float B;
     float C;
-    float distanceFromCam;
-    float offset;
+    float offsetX;
 } Shape;
 
-Point3D rotate(const Shape *s, Point3D p);
+typedef struct
+{
+    float m[3][3];
+} Rotation;
+
+Rotation shapeRotation(const Shape *shape);
+Point3D rotate(const Rotation *r, Point3D p);
+void spinShape(Shape *shape, float seconds);
+void allocVertices(Shape *shape, int size);
 void freeShape(Shape *shape);
 
 #endif
