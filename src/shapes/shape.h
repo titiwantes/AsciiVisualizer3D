@@ -11,17 +11,17 @@ typedef struct
 typedef struct
 {
     Point3D position;
-    Point3D normal; // normale unitaire de la surface en ce point
+    Point3D normal;
 } Vertex;
 
 typedef struct
 {
-    Vertex *vertices; // centrés sur l'origine
+    Vertex *vertices;
     int size;
-    float A; // angles de rotation, en radians
+    float A;
     float B;
     float C;
-    float offsetX; // position horizontale dans la scène
+    float offsetX;
 } Shape;
 
 typedef struct

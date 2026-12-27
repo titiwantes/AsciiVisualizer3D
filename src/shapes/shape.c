@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include "shape.h"
 
-// Vitesses de rotation, en radians par seconde
 #define SPEED_A 1.0f
 #define SPEED_B 0.6f
 #define SPEED_C 0.4f
@@ -26,7 +25,6 @@ void freeShape(Shape *shape)
     shape->size = 0;
 }
 
-// La matrice est calculée une fois par image plutôt qu'à chaque point.
 Rotation shapeRotation(const Shape *s)
 {
     float sinA = sinf(s->A), cosA = cosf(s->A);

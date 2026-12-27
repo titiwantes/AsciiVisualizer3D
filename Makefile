@@ -21,7 +21,6 @@ all: $(BUILD_DIR)/$(PROG_NAME)
 $(BUILD_DIR)/$(PROG_NAME): $(OBJ_FILES)
 	$(CC) $(CFLAGS) -o $@ $^ -lm
 
-# -MMD -MP : recompile aussi quand un fichier .h change
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -MMD -MP -c -o $@ $<

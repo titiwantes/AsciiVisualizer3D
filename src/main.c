@@ -8,7 +8,7 @@
 #include "shapes/torus.h"
 
 #define FPS 30
-#define MAX_STEP 0.1f // évite un saut de rotation après un blocage
+#define MAX_STEP 0.1f
 
 static volatile sig_atomic_t isRunning = 1;
 

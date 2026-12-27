@@ -27,9 +27,9 @@ void initTerminal(void)
 
         termiosSaved = 1;
         raw.c_lflag &= ~(ICANON | ECHO);
-        raw.c_cc[VMIN] = 0; // lecture non bloquante
+        raw.c_cc[VMIN] = 0;
         raw.c_cc[VTIME] = 0;
-        raw.c_cc[VSUSP] = _POSIX_VDISABLE; // Ctrl+Z laisserait le terminal en plein écran
+        raw.c_cc[VSUSP] = _POSIX_VDISABLE;
         tcsetattr(STDIN_FILENO, TCSANOW, &raw);
     }
 

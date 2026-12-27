@@ -15,7 +15,6 @@ Light createLight(Point3D d, float intensity)
     return (Light){d, intensity};
 }
 
-// Modèle de Phong : ambiante + diffuse + spéculaire
 float computeLight(const Light *light, Point3D normal, Point3D view)
 {
     float diffuse = dot(normal, light->direction);

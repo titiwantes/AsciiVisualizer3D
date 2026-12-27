@@ -4,7 +4,6 @@
 #include <math.h>
 #include "screen.h"
 
-// Du plus sombre au plus lumineux
 static const char RAMP[] = ".:-=+*#%@";
 
 #define CURSOR_HOME "\x1b[H"
@@ -58,13 +57,12 @@ void renderShape(Screen *screen, const Shape *shape, const Light *light)
         Point3D n = rotate(&rotation, shape->vertices[i].normal);
         p.x += shape->offsetX;
 
-        // Du point vers la caméra, placée en (0, 0, -CAMERA_DISTANCE)
         Point3D view = {-p.x, -p.y, -CAMERA_DISTANCE - p.z};
         float facing = n.x * view.x + n.y * view.y + n.z * view.z;
         if (facing <= 0 || view.z >= 0)
-            continue; // face arrière, ou point derrière la caméra
+            continue;
 
-        float depth = CAMERA_DISTANCE / -view.z; // plus grand = plus proche
+        float depth = CAMERA_DISTANCE / -view.z;
         int x = (int)floorf(screen->width / 2.0f + scaleX * depth * p.x);
         int y = (int)floorf(screen->height / 2.0f + scaleY * depth * p.y);
         if (x < 0 || x >= screen->width || y < 0 || y >= screen->height)
@@ -92,7 +90,7 @@ void renderScreen(const Screen *screen)
 
     for (int i = 0; i < screen->height; i++)
     {
-        if (i > 0) // pas de saut après la dernière ligne : l'écran défilerait
+        if (i > 0)
         {
             *ptr++ = '\r';
             *ptr++ = '\n';

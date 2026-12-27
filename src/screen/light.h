@@ -10,13 +10,12 @@
 
 typedef struct
 {
-    Point3D direction; // unitaire, de la surface vers la lumière
+    Point3D direction;
     float intensity;
 } Light;
 
 Light createLight(Point3D direction, float intensity);
 
-// Luminosité (0 à 1) d'un point ; normal et view sont unitaires.
 float computeLight(const Light *light, Point3D normal, Point3D view);
 
 #endif
