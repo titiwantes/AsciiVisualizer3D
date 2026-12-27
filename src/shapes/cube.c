@@ -1,41 +1,27 @@
-#include <stdlib.h>
-#include <unistd.h>
-#include <math.h>
-#include <stdio.h>
 #include "cube.h"
-#include "../screen/screen.h"
 
-Shape createCube(int length, float offset)
+Shape createCube(float side, int steps, float offsetX)
 {
-    Shape cube;
-    int facePoints = 6 * length * length - 12 * length + 8;
-    cube.size = facePoints;
-    cube.points = (Point3D *)malloc(facePoints * sizeof(Point3D));
-    if (!cube.points)
-    {
-        perror("Failed to allocate memory for cube points");
-        exit(EXIT_FAILURE);
-    }
-
+    Shape cube = {.offsetX = offsetX};
+    float h = side / 2.0f;
     int index = 0;
-    for (int x = 0; x < length; x++)
+
+    allocVertices(&cube, 6 * steps * steps);
+
+    for (int i = 0; i < steps; i++)
     {
-        for (int y = 0; y < length; y++)
+        float u = -h + side * i / (steps - 1);
+        for (int j = 0; j < steps; j++)
         {
-            for (int z = 0; z < length; z++)
+            float v = -h + side * j / (steps - 1);
+            for (int s = -1; s <= 1; s += 2)
             {
-                if (x == 0 || x == length - 1 || y == 0 || y == length - 1 || z == 0 || z == length - 1)
-                {
-                    cube.points[index++] = (Point3D){x, y, z};
-                }
+                cube.vertices[index++] = (Vertex){{s * h, u, v}, {s, 0, 0}};
+                cube.vertices[index++] = (Vertex){{u, s * h, v}, {0, s, 0}};
+                cube.vertices[index++] = (Vertex){{u, v, s * h}, {0, 0, s}};
             }
         }
     }
 
-    cube.A = 0;
-    cube.B = 0;
-    cube.C = 0;
-    cube.distanceFromCam = 500;
-    cube.offset = offset;
     return cube;
 }

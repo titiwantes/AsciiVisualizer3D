@@ -1,4 +1,9 @@
-#include "shape.h"
-#include "../screen/screen.h"
+#ifndef CUBE_H
+#define CUBE_H
 
-Shape createCube(int length, float offset);
+#include "shape.h"
+
+// side : longueur d'une arête ; steps : nombre de points par arête (>= 2)
+Shape createCube(float side, int steps, float offsetX);
+
+#endif
